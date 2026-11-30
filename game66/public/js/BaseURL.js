@@ -1,4 +1,4 @@
-export const BASE_URL = "https://datajson.pages.dev/games7/db4.json";
+export const BASE_URL = "https://datajson.pages.dev/games7/db5.json";
 const baseUrl = 'https://games7.pages.dev';
 
 export function getDataBaseUrl() {
@@ -65,7 +65,7 @@ const DEFAULT_CATEGORIES = [
 
 
 export async function getCategoryOrder() {
-  const infoType = 'info3';
+  const infoType = 'info4';
   try {
       const data = await loadGameData();
 
