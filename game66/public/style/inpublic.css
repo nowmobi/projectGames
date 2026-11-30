@@ -18,7 +18,7 @@
 
 :root {
   /* 品牌主色：此行保留给 node_templete.js 正则替换 */
-  --primary: #4d613c;
+  --primary: #a9b4c4;
   --primary-color: var(--primary);
   --brand: var(--primary);
   --brand-soft: color-mix(in srgb, var(--primary) 10%, transparent);

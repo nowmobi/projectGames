@@ -96,8 +96,9 @@ class CommonUI {
 
 
   createCategoryItem(category, displayName) {
-    const item = document.createElement("div");
+    const item = document.createElement("a");
     item.className = "category-item";
+    item.href = this.getCategoryHref(category);
     item.setAttribute("data-category", category);
 
     const iconClass = this.categoryIconMap[category] || "fas fa-gamepad";
@@ -133,10 +134,8 @@ class CommonUI {
     const categoryList = document.querySelector(".category-list");
     if (categoryList) {
       categoryList.addEventListener("click", (e) => {
-        const categoryItem = e.target.closest(".category-item");
-        if (categoryItem) {
-          const category = categoryItem.getAttribute("data-category");
-          this.navigateToCategory(category);
+        if (e.target.closest(".category-item")) {
+          categoryMenu?.classList.remove("active");
         }
       });
     }
@@ -155,31 +154,24 @@ class CommonUI {
   }
 
  
-  navigateToCategory(category) {
-    const categoryMenu = document.getElementById("categoryMenu");
-    if (categoryMenu) {
-      categoryMenu.classList.remove("active");
-    }
-
-   
+  getCategoryHref(category) {
     const currentPath = window.location.pathname;
     const isInPagesFolder = currentPath.includes("/pages/");
+    const basePath = isInPagesFolder ? "../" : "";
 
-   
-    let basePath = isInPagesFolder ? "../" : "";
-
-   
     if (category === "home") {
-      window.location.href =
+      return (
         basePath +
         "index.html" +
-        (window.channel ? "?channel=" + window.channel : "");
-    } else {
-      window.location.href =
-        basePath +
-        `pages/category.html?category=${category}` +
-        (window.channel ? "&channel=" + window.channel : "");
+        (window.channel ? "?channel=" + window.channel : "")
+      );
     }
+
+    return (
+      basePath +
+      `pages/category.html?category=${category}` +
+      (window.channel ? "&channel=" + window.channel : "")
+    );
   }
 }
 
@@ -318,8 +310,15 @@ class CategoryPage {
   }
 
   createGameCard(game) {
-    const card = document.createElement("div");
+    const card = document.createElement("a");
     card.className = "game-card";
+
+    const currentPath = window.location.pathname;
+    const isInPagesFolder = currentPath.includes("/pages/");
+    const detailPath = isInPagesFolder ? "../detail.html" : "detail.html";
+    card.href = `${detailPath}?id=${game.id}${
+      window.channel ? "&channel=" + window.channel : ""
+    }`;
 
     const imageContainer = document.createElement("div");
     imageContainer.className = "image-container";
@@ -381,17 +380,6 @@ class CategoryPage {
         `;
 
     card.insertBefore(imageContainer, card.firstChild);
-
-    card.addEventListener("click", () => {
-      
-      const currentPath = window.location.pathname;
-      const isInPagesFolder = currentPath.includes("/pages/");
-      const detailPath = isInPagesFolder ? "../detail.html" : "detail.html";
-      
-      window.location.href = `${detailPath}?id=${game.id}${
-        window.channel ? "&channel=" + window.channel : ""
-      }`;
-    });
 
     return card;
   }

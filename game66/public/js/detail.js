@@ -219,8 +219,11 @@ class GameDetail {
 
  
   createRecommendationCard(game) {
-    const card = document.createElement("div");
+    const card = document.createElement("a");
     card.className = "recommendation-card";
+    card.href = `detail.html?id=${game.id}${
+      window.channel ? "&channel=" + window.channel : ""
+    }`;
 
    
     const imageContainer = document.createElement("div");
@@ -280,12 +283,6 @@ class GameDetail {
     card.appendChild(info);
 
    
-    card.addEventListener("click", () => {
-      window.location.href = `detail.html?id=${game.id}${
-        window.channel ? "&channel=" + window.channel : ""
-      }`;
-    });
-
     return card;
   }
 

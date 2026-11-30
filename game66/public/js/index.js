@@ -187,8 +187,11 @@ class GameStore {
   }
 
   createGameCard(game) {
-    const card = document.createElement("div");
+    const card = document.createElement("a");
     card.className = "game-card";
+    card.href = `detail.html?id=${game.id}${
+      window.channel ? "&channel=" + window.channel : ""
+    }`;
 
    
     const imageContainer = document.createElement("div");
@@ -252,12 +255,6 @@ class GameStore {
     card.insertBefore(imageContainer, card.firstChild);
 
    
-    card.addEventListener("click", () => {
-      window.location.href = `detail.html?id=${game.id}${
-        window.channel ? "&channel=" + window.channel : ""
-      }`;
-    });
-
     return card;
   }
 }
