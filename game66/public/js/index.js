@@ -1,10 +1,9 @@
-import { loadGameData, getDataBaseUrl, getCategoryOrder } from "./BaseURL.js";
+import { loadGameData, getCategoryOrder } from "./BaseURL.js";
 
 class GameStore {
   constructor() {
     this.searchQuery = "";
     this.allGames = [];
-    this.defaultIcon = `${getDataBaseUrl()}/icons/default.jpg`;
     this.init();
   }
 
@@ -209,10 +208,9 @@ class GameStore {
       img.style.opacity = "1";
     });
 
-    img.addEventListener("error", () => {
-      img.src = this.defaultIcon;
-      img.addEventListener("error", () => {
-       
+    img.addEventListener(
+      "error",
+      () => {
         img.style.display = "none";
         imageContainer.style.backgroundColor = "#161329";
         imageContainer.innerHTML = `
@@ -221,8 +219,9 @@ class GameStore {
                         <div class="fallback-text">${game.name}</div>
                     </div>
                 `;
-      });
-    });
+      },
+      { once: true }
+    );
 
    
     img.src = game.image;

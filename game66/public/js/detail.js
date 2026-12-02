@@ -6,7 +6,6 @@ if (urlParams.has("channel")) {
 import {
   loadGameData,
   getGameUrl,
-  getDataBaseUrl,
 } from "./BaseURL.js";
 import { CommonUI, BackButton } from "./inpublic.js";
 
@@ -14,7 +13,6 @@ class GameDetail {
   constructor() {
     this.gameId = this.getGameIdFromUrl();
     this.allGames = [];
-    this.defaultIcon = `${getDataBaseUrl()}/icons/default.jpg`;
     this.init();
   }
 
@@ -86,11 +84,6 @@ class GameDetail {
     };
 
     this.onImageError = () => {
-      if (gameImage.src !== this.defaultIcon) {
-        gameImage.src = this.defaultIcon;
-        return;
-      }
-    
       gameImage.style.display = "none";
       imageSection.style.backgroundColor = "#161329";
       imageSection.innerHTML = `
@@ -239,18 +232,18 @@ class GameDetail {
       img.style.opacity = "0.8";
     });
 
-    img.addEventListener("error", () => {
-      if (img.src !== this.defaultIcon) {
-        img.src = this.defaultIcon;
-        return;
-      }
-      img.style.display = "none";
-      imageContainer.innerHTML = `
+    img.addEventListener(
+      "error",
+      () => {
+        img.style.display = "none";
+        imageContainer.innerHTML = `
                 <div class="fallback-icon">
                     <i class="fas fa-gamepad"></i>
                 </div>
             `;
-    });
+      },
+      { once: true }
+    );
 
    
     img.src = game.image;

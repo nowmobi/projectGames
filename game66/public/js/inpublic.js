@@ -26,7 +26,7 @@ function attachChannelToLinks() {
   });
 }
 
-import { loadGameData, getDataBaseUrl, getCategoryOrder } from "./BaseURL.js";
+import { loadGameData, getCategoryOrder } from "./BaseURL.js";
 
 
 async function getCategoryInfo() {
@@ -214,7 +214,6 @@ class CategoryPage {
     this.allGames = [];
     this.currentCategory = "all";
     this.filteredGames = [];
-    this.defaultIcon = `${getDataBaseUrl()}/icons/default.jpg`;
     this.initialize();
   }
 
@@ -332,12 +331,9 @@ class CategoryPage {
       img.style.opacity = "1";
     });
 
-    const onImageError = (e) => {
-      const currentSrc = e.target.src;
-      
-
-      if (currentSrc.includes("default.jpg")) {
-        e.target.removeEventListener("error", onImageError);
+    img.addEventListener(
+      "error",
+      () => {
         img.style.display = "none";
         imageContainer.style.backgroundColor = "#161329";
         imageContainer.innerHTML = `
@@ -346,13 +342,9 @@ class CategoryPage {
             <div class="fallback-text">${game.name}</div>
           </div>
         `;
-      } else {
-        
-        e.target.src = this.defaultIcon;
-      }
-    };
-
-    img.addEventListener("error", onImageError);
+      },
+      { once: true }
+    );
 
     img.src = game.image;
 
