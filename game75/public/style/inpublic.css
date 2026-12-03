@@ -429,8 +429,8 @@ body {
   position: fixed;
   top: 0;
   left: -100%;
-  width: 45%;
-  max-width: 280px;
+  width: 100vw;
+  max-width: none;
   height: 100vh;
   background: var(--h-paper-card);
   border-right: 3px solid var(--h-ink);

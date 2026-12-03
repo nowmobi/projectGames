@@ -360,9 +360,9 @@ body {
 .categories-menu {
   position: fixed;
   top: 0;
-  left: -100%;
-  width: 45%;
-  max-width: 280px;
+  left: -100vw;
+  width: 100vw;
+  max-width: none;
   height: 100vh;
   background: #fff;
   border-right: 3px solid var(--m-ink);

@@ -2,6 +2,20 @@ export const BASE_URL = "https://datajson.pages.dev/games9/db4.json";
 
 const baseUrl = 'https://games9-4av.pages.dev';
 
+const URL_PATTERN = /(?:https?:\/\/|www\.)[^\s<>"']+/gi;
+const HTML_TAG_PATTERN = /<[^>]*>/g;
+
+function cleanDescription(description) {
+  if (typeof description !== "string") return "";
+
+  return description
+    .replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, " ")
+    .replace(HTML_TAG_PATTERN, " ")
+    .replace(URL_PATTERN, " ")
+    .replace(/\s+(?:Website\s+Developer|Website\s+dev|Web\s+Dev)\s*$/i, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 let gameDetails = [];
 let dataLoadPromise = null;
@@ -26,6 +40,7 @@ export async function loadGameData() {
       const data = await response.json();
       const mappedData = data.map(game => ({
         ...game,
+        description: cleanDescription(game.description),
         image: getImgUrl(game)
       }));
       gameDetails = mappedData;
